@@ -1,4 +1,7 @@
 SPLIT ?= test
+# first 94 test contracts: every LLM answer for these is cached in cache/llm (no API key needed).
+# Use CONTRACTS=0 for the whole split (needs a Gemini key for the uncached contracts).
+CONTRACTS ?= 94
 PY ?= python
 
 .PHONY: setup hydradb data ingest eval eval-dev ablations demo test
@@ -20,7 +23,7 @@ ingest: hydradb data
 
 # reruns every number in results/ (LLM answers are cached in cache/llm)
 eval: ingest
-	$(PY) scripts/run_eval.py --split $(SPLIT) --systems vector,graph,full $(if $(CONTRACTS),--contracts $(CONTRACTS))
+	$(PY) scripts/run_eval.py --split $(SPLIT) --systems vector,graph,full $(if $(filter-out 0,$(CONTRACTS)),--contracts $(CONTRACTS))
 	$(PY) scripts/analyze.py --split $(SPLIT)
 
 ablations: ingest

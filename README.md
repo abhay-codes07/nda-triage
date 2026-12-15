@@ -47,8 +47,8 @@ sentences. All tuning was done on the **dev** split. The **official test split**
 
 **Coverage.** The free Gemini tier allows 500 requests per day, and the run used them up after 94 of the
 123 test contracts. The tables below cover **the first 94 test contracts in file order: 1,598 questions**, for every
-system. The retrieval ablation needs no LLM and covers all 123 contracts. `make eval` finishes the rest
-once the quota resets.
+system. The retrieval ablation needs no LLM and covers all 123 contracts. `make eval CONTRACTS=0` runs
+the whole split (it needs a Gemini key for the uncached contracts).
 
 | system | accuracy | F1 contradiction | F1 entailment | F1 not-mentioned | evidence recall | tokens in / q | cost / q | latency p50 / p95 |
 |---|---|---|---|---|---|---|---|---|
@@ -107,9 +107,9 @@ Generate more with `python scripts/examples.py --split test`.
 ## Rerun every number
 
 ```bash
-cp .env.example .env          # add a free Gemini API key (https://aistudio.google.com)
+cp .env.example .env          # optional: a free Gemini key, only needed for uncached contracts
 make setup                    # python deps + HydraDB token
-make eval CONTRACTS=94        # HydraDB up, download data, ingest with SelfGraph, run all systems, analysis
+make eval                     # HydraDB up, data, SelfGraph ingest, all systems, analysis (first 94 test NDAs)
 make ablations                # which graph edges do the work (no LLM needed)
 make demo                     # Streamlit app
 make test
