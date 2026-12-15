@@ -1,0 +1,11 @@
+.env
+.hydradb/
+data/contract-nli/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# keep the LLM answer cache: `make eval` then reruns every number with no API calls
+cache/*
+!cache/llm/
